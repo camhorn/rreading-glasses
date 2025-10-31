@@ -422,7 +422,7 @@ func (c *Controller) getBook(ctx context.Context, bookID int64) (ttlpair, error)
 	}
 
 	// Cache miss.
-	workBytes, workID, authorID, err := c.getter.GetBook(ctx, bookID, c.saveEditions)
+	workBytes, workID, _, err := c.getter.GetBook(ctx, bookID, c.saveEditions)
 	if errors.Is(err, errNotFound) {
 		c.cache.Set(ctx, BookKey(bookID), _missing, _missingTTL)
 		return ttlpair{}, err
@@ -513,9 +513,9 @@ func (c *Controller) getWork(ctx context.Context, workID int64) (ttlpair, error)
 				}
 			}
 
-			if authorID > 0 {
-				_, _, _ = c.GetAuthor(ctx, authorID) // Ensure fetched.
-			}
+//			if authorID > 0 {
+//				_, _, _ = c.GetAuthor(ctx, authorID) // Ensure fetched.
+//			}
 
 			c.denormC <- edge{kind: workEdge, parentID: workID, childIDs: newSet(cachedBookIDs...)}
 
@@ -588,9 +588,9 @@ func (c *Controller) saveEditions(grBooks ...workResource) {
 				continue
 			}
 			authorID := w.Authors[0].ForeignID
-			if _, _, err := c.GetAuthor(ctx, authorID); err != nil { // Ensure fetched.
-				continue
-			}
+			//if _, _, err := c.GetAuthor(ctx, authorID); err != nil { // Ensure fetched.
+			//	continue
+			//}
 
 			if len(w.Books) == 0 {
 				Log(ctx).Warn("missing books", "workID", w.ForeignID)
