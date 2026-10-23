@@ -208,7 +208,6 @@ func (v *BookInfoPrimaryContributorEdgeBookContributorEdgeNodeContributor) GetDe
 type BookInfoStatsBookOrWorkStats struct {
 	AverageRating float64 `json:"averageRating"`
 	RatingsCount  int64   `json:"ratingsCount"`
-	RatingsSum    int64   `json:"ratingsSum"`
 }
 
 // GetAverageRating returns BookInfoStatsBookOrWorkStats.AverageRating, and is useful for accessing the field via an interface.
@@ -216,9 +215,6 @@ func (v *BookInfoStatsBookOrWorkStats) GetAverageRating() float64 { return v.Ave
 
 // GetRatingsCount returns BookInfoStatsBookOrWorkStats.RatingsCount, and is useful for accessing the field via an interface.
 func (v *BookInfoStatsBookOrWorkStats) GetRatingsCount() int64 { return v.RatingsCount }
-
-// GetRatingsSum returns BookInfoStatsBookOrWorkStats.RatingsSum, and is useful for accessing the field via an interface.
-func (v *BookInfoStatsBookOrWorkStats) GetRatingsSum() int64 { return v.RatingsSum }
 
 // GetAuthorWorksGetWorksByContributorContributorWorksConnection includes the requested fields of the GraphQL type ContributorWorksConnection.
 type GetAuthorWorksGetWorksByContributorContributorWorksConnection struct {
@@ -6033,7 +6029,6 @@ fragment BookInfo on Book {
 	stats {
 		averageRating
 		ratingsCount
-		ratingsSum
 	}
 	title
 	titlePrimary

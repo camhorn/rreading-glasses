@@ -280,7 +280,6 @@ fragment BookInfo on Book {
   stats {
     averageRating
     ratingsCount
-    ratingsSum
   }
   title
   titlePrimary
